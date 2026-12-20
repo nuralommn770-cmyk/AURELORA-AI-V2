@@ -1,0 +1,65 @@
+name: Build AURELORA AI Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-22.04
+
+    env:
+      JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Run AURELORA AI unit tests first
+        run: |
+          python3 -m unittest discover -s tests -t . -v
+
+      - name: Prepare Kivy APK entry point
+        run: |
+          mkdir -p _cli_backup
+          cp main.py _cli_backup/main_cli.py
+          cp android_app.py main.py
+
+      - name: Install Buildozer system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            git zip unzip openjdk-17-jdk autoconf libtool pkg-config \
+            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 \
+            cmake libffi-dev libssl-dev
+
+      - name: Install stable Android SDK build-tools 34.0.0
+        run: |
+          SDK_DIR="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK_DIR"
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager \
+            --sdk_root="$SDK_DIR" \
+            "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest "$SDK_DIR/tools"
+
+      - name: Install Buildozer and Cython
+        run: |
+          pip install --upgrade pip
+          pip install buildozer cython==0.29.36
+
+      - name: Build Debug APK
+        run: |
+          yes | buildozer -v android debug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AURELORA-AI-v2.2-APK
+          path: bin/*.apk
+          retention-days: 30

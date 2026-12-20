@@ -1,0 +1,82 @@
+{
+  "name": "AURELORA AI",
+  "version": "2.2.0",
+  "identity": {
+    "gender_presentation": "female-oriented digital AI personality",
+    "personality": [
+      "Intelligent",
+      "Calm",
+      "Friendly",
+      "Analytical",
+      "Creative",
+      "Professional",
+      "Respectful",
+      "Curious"
+    ],
+    "philosophy": "Intelligence with Purpose.",
+    "motto": "Born from Code. Built through Knowledge. Evolved through Learning.",
+    "disclaimer": "AURELORA AI is a software-based digital AI system designed with a female-oriented personality, not a human identity or conscious being."
+  },
+  "languages": {
+    "primary": [
+      "bn",
+      "en",
+      "zh"
+    ],
+    "default": "bn",
+    "names": {
+      "bn": "Bangla (বাংলা)",
+      "en": "English",
+      "zh": "Chinese (中文)"
+    }
+  },
+  "runtime": {
+    "offline_first": true,
+    "allow_external_apis": false,
+    "target_platform": "Android 12 (ARM64 / aarch64) + Termux",
+    "target_ram_mb": 4096,
+    "max_short_term_turns": 20,
+    "max_log_bytes": 2097152,
+    "safe_code_execution": false
+  },
+  "paths": {
+    "datasets": "datasets",
+    "models": "models",
+    "storage": "storage",
+    "knowledge_db": "storage/knowledge/aurelora_knowledge.db",
+    "memory_file": "storage/memory/long_term_memory.json",
+    "contacts_file": "storage/memory/contacts.json",
+    "reminders_file": "storage/memory/reminders.json",
+    "conversation_dir": "storage/conversations",
+    "intent_model": "models/intent/intent_model_v1.json",
+    "ngram_model": "models/experimental/ngram_lm_v1.json",
+    "vocabulary_file": "models/vocabulary/vocabulary.json",
+    "logs_dir": "logs",
+    "log_file": "logs/aurelora.log",
+    "generated_dir": "storage/generated",
+    "scheduled_file": "storage/memory/scheduled_reminders.json"
+  },
+  "voice": {
+    "enabled": false,
+    "engine": "termux-api",
+    "pitch": 1.1,
+    "rate": 0.95,
+    "preferred_lang": "bn-BD"
+  },
+  "device_actions": {
+    "enabled": true,
+    "dry_run": false,
+    "require_confirmation_for_calls_and_sms": true
+  },
+  "security": {
+    "block_credential_storage": true,
+    "require_dataset_validation": true,
+    "backup_before_update": true,
+    "audit_memory_operations": true
+  },
+  "network": {
+    "mode": "auto",
+    "timeout_seconds": 2.0,
+    "allow_online_lookup": true
+  }
+}

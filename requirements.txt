@@ -1,0 +1,6 @@
+# AURELORA AI - Python Dependencies
+# Core AI system uses ONLY Python 3 standard library (zero external packages required).
+# Runs 100% offline on Android 12 ARM64 / Termux with low RAM footprint.
+
+# Optional packages for APK graphical build (GitHub Actions / Buildozer only):
+# kivy==2.3.0
